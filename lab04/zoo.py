@@ -11,6 +11,7 @@ def show_all_animals():
     print("• Clover the Bunny 🐇")
     print("• Coco the Baby Goat 🐐")
     print("• Arno the Alligator 🐊")
+    print("• Rainbow the Unicorn 🦄")
 
 
 def pet_animal(animal):
@@ -20,6 +21,8 @@ def pet_animal(animal):
         print("Coco the Baby Goat thanks you! 🥰")
     elif animal == "Arno":
         print("Actually, we cannot allow you to pet Arno. ⛔️")
+    elif animal == "Rainbow":
+        print("Rainbow says have a magical day 🌈")
     else:
         print("Sorry, I don't know that animal")
 

@@ -1,11 +1,12 @@
 def print_square(n):
     """
     Print a square of asterisks with side length n.
+    
 
     Parameters:
         n (int): The side length of the square.
     """
-    for i in range(n):
+    for '_' in range(n):
         print('*' * n)
 
 

@@ -28,9 +28,10 @@ current_country_name = random_country_name()
 while True:
     country = countries[current_country_name]
     print("Guess where Carmen is, or say 'hint' or 'exit'.")
+    guess_count += 1
     guess = input("Where are you going to look? ").strip().lower()
     if guess == current_country_name:
-        print("She was here, but you missed her by one hour!")
+        print("You found Carmen in {guess_count} guesses!")
         current_country_name = random_country_name()
     elif guess == "hint":
         print(random_hint(country))

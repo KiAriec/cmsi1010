@@ -12,6 +12,49 @@ class Person:
         mom = f"{self.mom.name if self.mom is not None else '?'}"
         dad = f"{self.dad.name if self.dad is not None else '?'}"
         return f"{self.name} {span} mom: {mom}, dad: {dad}"
+    
+    def is_parent_of(self, other):
+        """Return if this person is a parent of the other person."""
+        return other is not None and (other.mom is self or other.dad is self)
+
+    def is_child_of(self, other):
+        """Return if this person is a child of the other person."""
+        return other.is_parent_of(self)
+
+    def is_grandparent_of(self, other):
+        """Return if this person is a grandparent of another person."""
+        return other is not None and (
+            (other.mom is not None and self.is_parent_of(other.mom)) or
+            (other.dad is not None and self.is_parent_of(other.dad)))
+
+    def is_sibling_of(self, other):
+        same_mom = self.mom is not None and other.mom is not None and self.mom is other.mom
+        same_dad = self.dad is not None and other.dad is not None and self.dad is other.dad
+        # Half or full, we don't care
+        return same_mom or same_dad
+
+    def is_cousin_of(self, other):
+        """Return whether this person is a first cousin of another person."""
+        if other is None or self is other or self.is_sibling_of(other):
+            return False
+
+        for parent in (self.mom, self.dad):
+            for other_parent in (other.mom, other.dad):
+                if parent is not None and other_parent is not None:
+                    if parent.is_sibling_of(other_parent):
+                        return True
+
+        return False
+     
+    def print_family_tree(self, prefix="", level=0):
+        """Print the family tree starting from this person."""
+        indent = "    " * level
+        print(f"{prefix}{self.name} {self.born or '?'}-{self.died or '?'}")
+        if self.mom:
+            self.mom.print_family_tree(f"  {indent}mom: ", level + 1)
+        if self.dad:
+            self.dad.print_family_tree(f"  {indent}dad: ", level + 1)
+
 
 odi = Person("Odelie Copele", born="1824", died="1873")
 paul = Person("Paul Grambois", born="1806")
@@ -39,7 +82,9 @@ vittoria = Person("Vittoria Trusiano", born="1813", died="1880")
 francesco = Person("Francesco Alioto", born="c1813", died="c1880")
 maria = Person("Maria Alioto", born="1834", died=">1908", mom=vittoria, dad=francesco)
 concetta = Person("Concetta Buccafusca", born="c1795", died="1843")
-giuseppe = Person("Giuseppe Riggitano", born="c1786", died="1864")
+santi = Person("Santi Riggitano", born="1754", died="1814")
+guiseppa = Person("Guiseppa Casdia", born="", died="c1864",)
+giuseppe = Person("Giuseppe Riggitano", born="c1786", died="1864", mom=guiseppa, dad=santi)
 santo = Person("Santo Riggitano", born="1824", died="c1898", mom=concetta, dad=giuseppe)
 salvatore = Person("Salvatore Riggitano", born="1876", died="1960", mom=maria, dad=santo)
 louis = Person("Louis Prevost", born="1920", died="1997", mom=suzanne, dad=salvatore)
@@ -52,3 +97,11 @@ print(leo)
 print(louise)
 
 print(santo)
+
+p3 = Person("Marie Ramos")
+p4 = Person("Jacques Martinez")
+p1 = Person("Adele Martinez", mom=p3, dad=p4)
+p2 = Person("Joseph Martinez", mom=p3, dad=p4)
+print(p1.is_sibling_of(p2))
+
+leo.print_family_tree()

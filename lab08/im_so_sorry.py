@@ -9,3 +9,9 @@ print(blocks(0))
 print(blocks(-1))
 print(blocks(1))
 print(blocks(838852))
+
+def is_palindrome(s):
+    """
+    Return True if the string s is a palindrome, False otherwise.
+    """
+    return s == s[::-1]
